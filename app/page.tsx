@@ -103,10 +103,10 @@ export default function HomePage() {
       {/* Notre Histoire */}
       <section className="max-w-6xl mx-auto px-6 py-16 sm:py-24 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
         <div data-reveal>
-          <p className="font-cormorant text-or tracking-widest uppercase text-xs sm:text-sm mb-3">Notre Histoire</p>
+          <p className="font-cormorant text-or-ink tracking-widest uppercase text-xs sm:text-sm mb-3">Notre Histoire</p>
           <h2 className="font-playfair text-noir text-3xl sm:text-4xl md:text-5xl mb-6 leading-tight">
             Une passion transmise<br />
-            <span className="italic text-or">de génération en génération</span>
+            <span className="italic text-or-ink">de génération en génération</span>
           </h2>
           <div className="gold-divider ml-0" />
           <p className="font-cormorant text-noir/70 text-base sm:text-lg mt-6 leading-relaxed">
@@ -134,7 +134,7 @@ export default function HomePage() {
           </div>
           <div className="absolute -top-4 -right-2 sm:-top-6 sm:-right-4 bg-noir px-4 py-3 shadow-2xl border border-or/40">
             <p className="font-playfair text-or text-xl sm:text-2xl leading-none tracking-widest">★★</p>
-            <p className="font-cormorant text-creme/60 text-xs md:text-[10px] sm:text-xs tracking-widest uppercase mt-1">Michelin</p>
+            <p className="font-cormorant text-creme/60 text-xs tracking-widest uppercase mt-1">Michelin</p>
           </div>
         </div>
       </section>
@@ -147,7 +147,7 @@ export default function HomePage() {
       {/* Nos spécialités */}
       <section className="max-w-6xl mx-auto px-6 py-16 sm:py-24">
         <div className="text-center mb-12 sm:mb-16" data-reveal>
-          <p className="font-cormorant text-or tracking-widest uppercase text-xs sm:text-sm mb-3">La Carte</p>
+          <p className="font-cormorant text-or-ink tracking-widest uppercase text-xs sm:text-sm mb-3">La Carte</p>
           <h2 className="font-playfair text-noir text-3xl sm:text-4xl md:text-5xl">Nos Spécialités</h2>
           <div className="gold-divider mt-4" />
           <p className="font-cormorant text-noir/60 italic mt-4 max-w-xl mx-auto text-base sm:text-lg">
@@ -168,12 +168,12 @@ export default function HomePage() {
                 />
               </div>
               <div className="p-6 sm:p-8 text-center flex-1 flex flex-col">
-                <div className="text-or mb-3 text-2xl">✦</div>
+                <div className="text-or-ink mb-3 text-2xl">✦</div>
                 <h3 className="font-playfair text-noir text-lg sm:text-xl mb-3">{plat.nom}</h3>
                 <p className="font-cormorant text-noir/60 text-sm sm:text-[15px] leading-relaxed mb-6 italic flex-1">
                   {plat.description}
                 </p>
-                <p className="font-playfair text-or text-xl sm:text-2xl">{plat.prix}</p>
+                <p className="font-playfair text-or-ink text-xl sm:text-2xl">{plat.prix}</p>
               </div>
             </article>
           ))}
@@ -188,11 +188,11 @@ export default function HomePage() {
       <section className="bg-creme border-t border-or/15">
         <div className="max-w-6xl mx-auto px-6 py-16 sm:py-24">
           <div className="text-center mb-12 sm:mb-16" data-reveal>
-            <p className="font-cormorant text-or tracking-widest uppercase text-xs sm:text-sm mb-3">Ils nous ont visités</p>
+            <p className="font-cormorant text-or-ink tracking-widest uppercase text-xs sm:text-sm mb-3">Ils nous ont visités</p>
             <h2 className="font-playfair text-noir text-3xl sm:text-4xl md:text-5xl">Avis de nos convives</h2>
             <div className="gold-divider mt-4" />
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 mt-6">
-              <span className="text-or text-2xl tracking-[0.15em] leading-none">★★★★★</span>
+              <span className="text-or-ink text-2xl tracking-[0.15em] leading-none">★★★★★</span>
               <span className="font-cormorant text-noir text-lg">
                 <strong className="font-playfair">4,9</strong> / 5 · 428 avis Google
               </span>
@@ -212,7 +212,7 @@ export default function HomePage() {
                   </div>
                   <GoogleG />
                 </div>
-                <div className="text-or tracking-[0.15em] mb-3 leading-none">★★★★★</div>
+                <div className="text-or-ink tracking-[0.15em] mb-3 leading-none">★★★★★</div>
                 <p className="font-cormorant text-noir/70 text-base leading-relaxed italic flex-1">« {a.texte} »</p>
                 <p className="font-cormorant text-noir/40 text-xs tracking-widest uppercase mt-5">Publié sur Google</p>
               </article>
@@ -224,16 +224,16 @@ export default function HomePage() {
       {/* Nous trouver */}
       <section className="max-w-6xl mx-auto px-6 py-16 sm:py-24 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
         <div data-reveal>
-          <p className="font-cormorant text-or tracking-widest uppercase text-xs sm:text-sm mb-3">Nous trouver</p>
+          <p className="font-cormorant text-or-ink tracking-widest uppercase text-xs sm:text-sm mb-3">Nous trouver</p>
           <h2 className="font-playfair text-noir text-3xl sm:text-4xl md:text-5xl mb-6 leading-tight">
             Au cœur de Paris
           </h2>
           <div className="gold-divider ml-0" />
           <ul className="font-cormorant text-noir/70 text-base sm:text-lg mt-6 space-y-3">
-            <li><span className="text-or">Adresse :</span> 24, rue Saint-Honoré, 75001 Paris</li>
-            <li><span className="text-or">Téléphone :</span> <a href="tel:+33142600000" className="hover:text-or transition-colors">+33 1 42 60 XX XX</a></li>
-            <li><span className="text-or">Métro :</span> Louvre-Rivoli (ligne 1)</li>
-            <li><span className="text-or">Horaires :</span> Mar–Sam · 12h–14h30 / 19h–22h30</li>
+            <li><span className="text-or-ink">Adresse :</span> 24, rue Saint-Honoré, 75001 Paris</li>
+            <li><span className="text-or-ink">Téléphone :</span> <a href="tel:+33142600000" className="hover:text-or-ink transition-colors">+33 1 42 60 XX XX</a></li>
+            <li><span className="text-or-ink">Métro :</span> Louvre-Rivoli (ligne 1)</li>
+            <li><span className="text-or-ink">Horaires :</span> Mar–Sam · 12h–14h30 / 19h–22h30</li>
           </ul>
           <div className="flex flex-wrap gap-3 mt-8">
             <a href="https://www.google.com/maps?q=24+rue+Saint-Honor%C3%A9,+75001+Paris" target="_blank" rel="noopener noreferrer" className="btn-gold">Itinéraire</a>

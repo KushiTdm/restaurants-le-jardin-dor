@@ -12,6 +12,8 @@ const config: Config = {
         or: '#C9A84C',
         'or-light': '#E8C97A',
         'or-dark': '#9E7A2E',
+        // or lisible sur crème (4.7:1), pour les textes dorés des sections claires
+        'or-ink': '#86661f',
         noir: '#1a1a1a',
         creme: '#F5F0E8',
         'creme-dark': '#E8DDD0',
