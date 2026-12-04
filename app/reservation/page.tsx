@@ -1,8 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { createRdv, rdvError } from '../../lib/rdv'
+
+// Réservation réelle sur la base de démonstration NeuraWeb (gestion : /admin/).
+const rdv = createRdv('jardin-dor')
+const tableFor = (n: string) => (Number(n) <= 2 ? 'table-2' : Number(n) <= 4 ? 'table-4' : 'table-8')
 
 const HERO_IMG = 'https://images.unsplash.com/photo-1592861956120-e524fc739696?auto=format&fit=crop&w=2000&q=80'
 const SIDE_IMG = 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1200&q=80'
@@ -21,11 +26,41 @@ export default function ReservationPage() {
     demandes: '',
   })
 
-  const heures = ['12:00', '12:30', '13:00', '13:30', '14:00', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00']
+  const [slots, setSlots] = useState<{ time: string; free: boolean }[] | null>(null)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
+  const [reference, setReference] = useState('')
+  const heures = (slots ?? []).filter((s) => s.free).map((s) => s.time)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const loadSlots = () => {
+    setSlots(null)
+    if (form.date) rdv.slots(tableFor(form.personnes), form.date).then(setSlots).catch(() => setSlots([]))
+  }
+  useEffect(() => {
+    setForm((f) => ({ ...f, heure: '' }))
+    loadSlots()
+  }, [form.date, form.personnes]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSubmitted(true)
+    if (sending) return
+    setSending(true)
+    setError('')
+    try {
+      const r = await rdv.book({
+        item: tableFor(form.personnes), date: form.date, time: form.heure,
+        name: `${form.prenom} ${form.nom}`.trim(), email: form.email, phone: form.telephone,
+        notes: [`${form.personnes} pers.`, form.occasion, form.demandes].filter(Boolean).join(' · '), locale: 'fr',
+      })
+      setReference(r.reference)
+      setSubmitted(true)
+      window.scrollTo({ top: 0 })
+    } catch (ex) {
+      setError(rdvError(ex, 'fr'))
+      if ((ex as { code?: string }).code === 'slot_slot_taken') loadSlots()
+    } finally {
+      setSending(false)
+    }
   }
 
   if (submitted) {
@@ -33,14 +68,14 @@ export default function ReservationPage() {
       <div className="pt-24 min-h-screen bg-creme flex items-center justify-center">
         <div className="max-w-lg mx-auto px-6 text-center py-20 animate-[fadeIn_0.8s_ease-out]">
           <div className="text-or text-6xl mb-6">✦</div>
-          <h1 className="font-playfair text-noir text-3xl sm:text-4xl mb-4">Demande enregistrée</h1>
+          <h1 className="font-playfair text-noir text-3xl sm:text-4xl mb-4">Table réservée</h1>
           <div className="gold-divider" />
           <p className="font-cormorant text-noir/60 text-base sm:text-lg mt-6 mb-8 leading-relaxed">
-            Merci, {form.prenom}. Nous avons bien reçu votre demande de réservation pour{' '}
+            Merci, {form.prenom}. Votre table est réservée pour{' '}
             <strong>{form.personnes} personnes</strong> le{' '}
             <strong>{new Date(form.date).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</strong>{' '}
             à <strong>{form.heure}</strong>.<br /><br />
-            Notre équipe vous contactera dans les 24h pour confirmer votre table.
+            Référence <strong>{reference}</strong>.
           </p>
           <Link href="/" className="btn-gold-fill">Retour à l'accueil</Link>
         </div>
@@ -197,7 +232,7 @@ export default function ReservationPage() {
                     onChange={(e) => setForm({ ...form, heure: e.target.value })}
                     className="w-full border-b border-or/30 focus:border-or bg-transparent py-3 font-cormorant text-noir text-base outline-none transition-colors"
                   >
-                    <option value="">Choisir</option>
+                    <option value="">{!form.date ? 'Choisir une date' : slots === null ? 'Chargement…' : heures.length ? 'Choisir' : 'Complet ou fermé'}</option>
                     {heures.map((h) => <option key={h} value={h}>{h}</option>)}
                   </select>
                 </div>
@@ -242,11 +277,12 @@ export default function ReservationPage() {
               </div>
 
               <div className="pt-4 text-center">
-                <button type="submit" className="btn-gold-fill px-10 sm:px-16 py-4 text-sm sm:text-base w-full sm:w-auto">
-                  Envoyer ma demande
+                {error && <p role="alert" className="font-cormorant text-red-700 mb-3">{error}</p>}
+                <button type="submit" disabled={sending} className="btn-gold-fill px-10 sm:px-16 py-4 text-sm sm:text-base w-full sm:w-auto">
+                  {sending ? 'Réservation…' : 'Réserver ma table'}
                 </button>
                 <p className="font-cormorant text-noir/40 text-xs mt-4 italic">
-                  Votre réservation sera confirmée par email et téléphone dans les 24h
+                  Démonstration NeuraWeb : la réservation arrive dans l’application de gestion. N’entrez pas de données réelles, tout est effacé sous 1 h.
                 </p>
               </div>
             </form>

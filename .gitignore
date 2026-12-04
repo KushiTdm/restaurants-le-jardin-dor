@@ -55,3 +55,7 @@ Thumbs.db
 # Package manager locks (keep only the one you use)
 # yarn.lock
 # pnpm-lock.yaml
+
+.dev.vars
+.wrangler/
+out/
